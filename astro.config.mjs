@@ -13,7 +13,7 @@ export default defineConfig({
         plugins: [tailwindcss()],
         server: {
             hmr: { path: '/vite-hmr/' },
-            allowedHosts: ['.netlify.app']
+            allowedHosts: true
         }
     },
     server: {
