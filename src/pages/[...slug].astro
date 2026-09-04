@@ -10,6 +10,9 @@ import { fetchData, getPageById } from '@data/page';
 
 export async function getStaticPaths() {
     const data = await fetchData();
+    if (data.length === 0) {
+        return [{ params: { slug: undefined }, props: { id: 'fallback' } }];
+    }
     return data.map((page: Page) => {
         const slug = page.slug.current === '/' ? undefined : page.slug.current;
         return {
@@ -35,8 +38,8 @@ const componentMap = {
 ---
 
 {
-    page && (
-        <Layout title={metaTitle ?? title} description={metaDescription} image={socialImage}>
+    <Layout title={metaTitle ?? title ?? 'Astro Sanity Starter'} description={metaDescription} image={socialImage}>
+        {page ? (
             <div data-sb-object-id={_id}>
                 {sections?.length &&
                     sections.map((section, idx) => {
@@ -44,6 +47,16 @@ const componentMap = {
                         return <Component {...section} data-sb-field-path={`sections.${idx}`} />;
                     })}
             </div>
-        </Layout>
-    )
+        ) : (
+            <div class="flex flex-col items-center justify-center min-h-screen text-center px-4">
+                <h1 class="text-3xl font-bold mb-4">Astro Sanity Starter</h1>
+                <p class="text-lg text-gray-600 max-w-md">
+                    Content will appear here once Sanity credentials are configured.
+                    Set <code class="bg-gray-100 px-1 rounded">SANITY_PROJECT_ID</code>,
+                    <code class="bg-gray-100 px-1 rounded">SANITY_DATASET</code>, and
+                    <code class="bg-gray-100 px-1 rounded">SANITY_TOKEN</code> to connect your Sanity project.
+                </p>
+            </div>
+        )}
+    </Layout>
 }
