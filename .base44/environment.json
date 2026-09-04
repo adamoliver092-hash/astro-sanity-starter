@@ -1,0 +1,22 @@
+{
+  "previewPort": 3000,
+  "healthPath": "/",
+  "startCommand": "docker compose -f docker-compose.base44.yml up -d",
+  "secrets": [
+    {
+      "name": "SANITY_PROJECT_ID",
+      "description": "Sanity project ID from https://www.sanity.io/manage",
+      "requiredAtBoot": true
+    },
+    {
+      "name": "SANITY_DATASET",
+      "description": "Sanity dataset name (usually 'production')",
+      "requiredAtBoot": true
+    },
+    {
+      "name": "SANITY_TOKEN",
+      "description": "Sanity API read token from project settings > API > Tokens",
+      "requiredAtBoot": true
+    }
+  ]
+}
